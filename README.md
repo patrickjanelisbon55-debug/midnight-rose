@@ -2,10 +2,10 @@
 
 Static React/Vite event app with Supabase Google Auth and Postgres. The project targets GitHub Pages plus Supabase Free for a short event of up to 1,000 couples (2,000 participants). It has an in-app match inbox. External match email delivery is not enabled by this free-tier setup.
 
-## Live deployment
+## Deployment status
 
-- Website: https://atrisana.github.io/midnight-rose/
-- Source repository: https://github.com/Atrisana/midnight-rose
+- Source repository: https://github.com/patrickjanelisbon55-debug/midnight-rose
+- GitHub Pages is currently disabled while the repository is moved to its intended account. Once enabled, the expected site URL is https://patrickjanelisbon55-debug.github.io/midnight-rose/.
 - Supabase backend: the connected `SECRETP` project; schema and registration Edge Function are deployed.
 - The GitHub Pages workflow builds successfully. Google OAuth provider credentials and the Supabase redirect allowlist still need to be configured before sign-in and registration work.
 
@@ -55,7 +55,7 @@ The site, Supabase schema, registration function, GitHub Pages publishing workfl
 
 1. In Supabase **Authentication → Providers → Google**, enter the Google OAuth client ID and secret.
 2. In Google Cloud, add `https://gdsjysvjcudwojuwhlsb.supabase.co/auth/v1/callback` as an authorized redirect URI.
-3. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://atrisana.github.io/midnight-rose/` and add that same URL to allowed redirect URLs.
+3. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://patrickjanelisbon55-debug.github.io/midnight-rose/` and add that same URL to allowed redirect URLs.
 4. Confirm the organizer's verified Google email matches the organizer address in `is_event_admin()` and the `VITE_ADMIN_EMAIL` repository variable.
 
 Automated email delivery is not configured; participants receive in-app notices.

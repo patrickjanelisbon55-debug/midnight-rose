@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   CheckCircle2,
-  LogOut,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -18,7 +17,6 @@ import {
   ADMIN_EMAIL,
   selfDeclaredGenderResult,
   supabase,
-  signOutUser,
   toAppUser,
   type AppUser,
 } from './lib/supabase';
@@ -123,13 +121,6 @@ function AppShell() {
     setTimeout(() => setToast(null), 4500);
   };
 
-  const handleSignOut = async () => {
-    await signOutUser();
-    setGenderResult(null);
-    setEditingWaitingProfile(false);
-    setSection('home');
-  };
-
   const handleRegistrationComplete = async (outcome: {
     matchedImmediately: boolean;
     score?: number;
@@ -147,85 +138,17 @@ function AppShell() {
     }
   };
 
-  const handlePrimaryCta = () => {
-    if (profile) {
-      setSection('pass');
-    } else {
-      setSection('checkin');
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#0B0B10] text-[#F5F3F7] flex flex-col">
       {/* Three-Zone Top Bar Contract */}
       <header className="sticky top-0 z-30 bg-[#0B0B10]/90 backdrop-blur-md border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
-          <button
-            type="button"
-            onClick={() => setSection('home')}
-            className="text-xl font-display font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-[#FF2E63] transition-colors"
-          >
+          <span className="text-xl font-display font-semibold tracking-tight text-white whitespace-nowrap shrink-0">
             Freshers Night
-          </button>
+          </span>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#B8B5C4]">
-            <button
-              type="button"
-              onClick={() => setSection('home')}
-              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
-                section === 'home' ? 'text-white' : ''
-              }`}
-            >
-              Overview
-            </button>
-            <a
-              href="#how-it-works"
-              onClick={() => setSection('home')}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0"
-            >
-              How It Works
-            </a>
-            <button
-              type="button"
-              onClick={() => setSection(profile ? 'pass' : 'checkin')}
-              className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
-                section === 'checkin' || section === 'pass' ? 'text-white' : ''
-              }`}
-            >
-              {profile ? 'My Pass' : 'Registration'}
-            </button>
-            {isOrganizer && (
-              <button
-                type="button"
-                onClick={() => setSection('organizer')}
-                className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${
-                  section === 'organizer' ? 'text-[#E2C799]' : ''
-                }`}
-              >
-                Organizer
-              </button>
-            )}
-          </nav>
-
-          <div className="flex items-center gap-3 shrink-0">
-            {user ? (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-white/15 bg-[#14141C] hover:border-white/30 text-xs font-medium text-white transition-colors whitespace-nowrap shrink-0"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign Out
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handlePrimaryCta}
-                className="px-4 py-2 rounded-lg bg-[#FF2E63] hover:bg-[#FB5680] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
-              >
-                Enter Check-In
-              </button>
-            )}
+          <div className="px-3 py-2 rounded-lg border border-[#E2C799]/30 bg-[#E2C799]/10 text-xs font-semibold text-[#E2C799] whitespace-nowrap">
+            Sign-in Unavailable
           </div>
         </div>
       </header>
@@ -272,25 +195,9 @@ function AppShell() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4">
-                      <button
-                        type="button"
-                        onClick={handlePrimaryCta}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FF2E63] hover:bg-[#FB5680] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-                      >
-                        <Sparkles className="w-4 h-4" />
-                        {profile ? 'View My Match Pass' : 'Start 18+ Check-In'}
-                      </button>
-
-                      {isOrganizer && (
-                        <button
-                          type="button"
-                          onClick={() => setSection('organizer')}
-                          className="px-5 py-3.5 rounded-lg border border-white/15 bg-[#0B0B10] hover:border-white/30 text-sm font-medium text-white transition-colors whitespace-nowrap shrink-0"
-                        >
-                          Open Organizer Console
-                        </button>
-                      )}
+                    <div className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#E2C799]/30 bg-[#E2C799]/10 text-sm font-semibold text-[#E2C799]">
+                      <Sparkles className="w-4 h-4" />
+                      Registration Paused · Sign-in Unavailable
                     </div>
                   </div>
 

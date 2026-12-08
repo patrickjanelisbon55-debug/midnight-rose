@@ -38,4 +38,5 @@ jobs:
         with:
           path: dist
       - id: deployment
+        if: ${{ !github.event.repository.private }}
         uses: actions/deploy-pages@v4

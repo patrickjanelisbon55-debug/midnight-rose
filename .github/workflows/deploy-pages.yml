@@ -1,4 +1,4 @@
-name: Deploy Midnight Rose to GitHub Pages
+name: Deploy Freshers Night to GitHub Pages
 
 on:
   push:

@@ -1,6 +1,6 @@
 {
-  "name": "Midnight Rose",
-  "description": "Late-night college prom couple matching platform with 18+ age checks, Google sign-in, privacy controls, compatibility pairing, and in-app match notices.",
+  "name": "Freshers Night",
+  "description": "Late-night college prom couple matching platform with 18+ age checks, privacy controls, compatibility pairing, and in-app match notices.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "SUPABASE_AUTH_AND_POSTGRES"

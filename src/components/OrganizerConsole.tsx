@@ -269,7 +269,6 @@ export function OrganizerConsole({
                       </td>
                       <td className="py-3 pr-4 text-[#D8D5E2]">
                         {p.gender === 'boy' ? 'Boy' : 'Girl'}
-                        {p.genderVerifiedByGoogle ? ' · Google' : ''}
                       </td>
                       <td className="py-3 pr-4 text-[#D8D5E2]">{p.college}</td>
                       <td className="py-3 pr-4 font-mono text-[#D8D5E2]">{p.instagramId}</td>

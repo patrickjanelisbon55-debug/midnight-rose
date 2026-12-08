@@ -27,7 +27,7 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
     }
     if (age < 18) {
       setErrorMessage(
-        'Entry restricted: You must be at least 18 years old to register for Midnight Rose.'
+        'Entry restricted: You must be at least 18 years old to register for Freshers Night.'
       );
       return;
     }
@@ -53,8 +53,8 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
             Confirm your age &amp; event consent
           </h2>
           <p className="text-sm text-[#A5A3B3] mt-2 leading-relaxed">
-            Midnight Rose is strictly an 18+ campus event. Verify your date of birth and accept the
-            privacy &amp; conduct terms before accessing Google sign-in and the registration dashboard.
+            Freshers Night is strictly an 18+ campus event. Verify your date of birth and accept the
+            privacy &amp; conduct terms before continuing to event registration.
           </p>
         </div>
       </div>

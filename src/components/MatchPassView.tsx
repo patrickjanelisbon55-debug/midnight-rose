@@ -71,7 +71,7 @@ export function MatchPassView({
               {!cardImgError ? (
                 <img
                   src="/src/assets/images/match_invitation_card_1796740217469.jpg"
-                  alt="Midnight Rose sealed match invitation"
+                  alt="Freshers Night sealed match invitation"
                   referrerPolicy="no-referrer"
                   onError={() => setCardImgError(true)}
                   className="w-full h-full object-cover"
@@ -171,7 +171,7 @@ export function MatchPassView({
               {!cardImgError ? (
                 <img
                   src="/src/assets/images/match_invitation_card_1796740217469.jpg"
-                  alt="Sealed Midnight Rose pass awaiting match"
+                  alt="Sealed Freshers Night pass awaiting match"
                   referrerPolicy="no-referrer"
                   onError={() => setCardImgError(true)}
                   className="w-full h-full object-cover opacity-80"
@@ -198,7 +198,7 @@ export function MatchPassView({
                   <span className="font-mono">{profile.instagramId}</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-display font-semibold text-white">
-                  Your Midnight Rose Pass is Active
+                  Your Freshers Night Pass is Active
                 </h2>
                 <p className="text-sm text-[#A5A3B3] mt-3 leading-relaxed">
                   You are checked in as <strong className="text-white">{profile.fullName}</strong>.
@@ -252,7 +252,7 @@ export function MatchPassView({
               <dd className="text-white text-right">
                 {profile.gender === 'boy' ? 'Boy' : 'Girl'}{' '}
                 <span className="text-xs text-[#E2C799]">
-                  ({profile.genderVerifiedByGoogle ? 'Google Verified' : 'Self-Confirmed'})
+                  (Self-Confirmed)
                 </span>
               </dd>
             </div>

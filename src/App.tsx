@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  AlertCircle,
   CheckCircle2,
-  Lock,
   LogOut,
   ShieldCheck,
   Sparkles,
@@ -20,7 +18,6 @@ import {
   ADMIN_EMAIL,
   selfDeclaredGenderResult,
   supabase,
-  signInWithGoogleAndCheckGender,
   signOutUser,
   toAppUser,
   type AppUser,
@@ -46,8 +43,6 @@ function AppShell() {
   const [ageVerified, setAgeVerified] = useState(false);
 
   const [genderResult, setGenderResult] = useState<GoogleGenderResult | null>(null);
-  const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
 
   const [stats, setStats] = useState<EventStats>({
     boysCount: 0,
@@ -128,23 +123,6 @@ function AppShell() {
     setTimeout(() => setToast(null), 4500);
   };
 
-  const handleGoogleSignIn = async () => {
-    setAuthBusy(true);
-    setAuthError(null);
-    try {
-      setGenderResult(selfDeclaredGenderResult(null));
-      await signInWithGoogleAndCheckGender();
-    } catch (err) {
-      setAuthError(
-        err instanceof Error
-          ? err.message
-          : 'Google sign-in failed. Please try again.'
-      );
-    } finally {
-      setAuthBusy(false);
-    }
-  };
-
   const handleSignOut = async () => {
     await signOutUser();
     setGenderResult(null);
@@ -187,7 +165,7 @@ function AppShell() {
             onClick={() => setSection('home')}
             className="text-xl font-display font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-[#FF2E63] transition-colors"
           >
-            Midnight Rose
+            Freshers Night
           </button>
 
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#B8B5C4]">
@@ -272,8 +250,8 @@ function AppShell() {
                       <div className="flex items-center gap-3 mb-5">
                         {!emblemImgError && (
                           <img
-                            src={`${import.meta.env.BASE_URL}src/assets/images/midnight_rose_emblem_1796740218185.jpg`}
-                            alt="Midnight Rose emblem"
+                            src={`${import.meta.env.BASE_URL}src/assets/images/freshers_night_emblem.jpg`}
+                            alt="Freshers Night emblem"
                             referrerPolicy="no-referrer"
                             onError={() => setEmblemImgError(true)}
                             className="w-10 h-10 rounded-lg object-cover border border-white/15"
@@ -289,8 +267,8 @@ function AppShell() {
                       </h1>
 
                       <p className="text-base text-[#B8B5C4] mt-5 leading-relaxed max-w-xl">
-                        Confirm your 18+ eligibility, sign in with Google, share your vibe quiz,
-                        and check your pass for an organizer-run Boy–Girl match announcement.
+                        Meet your campus match at Freshers Night. Registration is temporarily paused
+                        while sign-in is being replaced.
                       </p>
                     </div>
 
@@ -320,7 +298,7 @@ function AppShell() {
                     {!heroImgError ? (
                       <img
                         src={`${import.meta.env.BASE_URL}src/assets/images/hero_neon_prom_1796740218030.jpg`}
-                        alt="Students celebrating under electric rose spotlights at Midnight Rose prom"
+                        alt="Students celebrating at Freshers Night under electric rose spotlights"
                         referrerPolicy="no-referrer"
                         onError={() => setHeroImgError(true)}
                         className="w-full h-full object-cover"
@@ -383,11 +361,11 @@ function AppShell() {
                 <div className="space-y-2.5">
                   <div className="text-xs font-mono text-[#FF2E63]">02.</div>
                   <h3 className="text-lg font-display font-semibold text-white">
-                    Google Gender &amp; IP Guard
+                    Account &amp; IP Guard
                   </h3>
                   <p className="text-sm text-[#A5A3B3] leading-relaxed">
-                    Google Sign-In confirms the email account, while gender is self-declared and
-                    a server-side rate limiter helps prevent duplicate registrations.
+                    Sign-in is temporarily unavailable while a replacement method is prepared. Gender
+                    is self-declared and a server-side rate limiter helps prevent duplicate registrations.
                   </p>
                 </div>
 
@@ -412,6 +390,20 @@ function AppShell() {
               <div className="p-10 rounded-2xl bg-[#14141C] border border-white/10 text-center text-sm text-[#A5A3B3]">
                 Initializing secure session...
               </div>
+            ) : !user || !idToken ? (
+              <section className="bg-[#14141C] border border-white/10 rounded-2xl p-8 max-w-xl mx-auto space-y-4">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#E2C799]/15 border border-[#E2C799]/30 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5 text-[#E2C799]" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-display font-semibold text-white">Sign-in is unavailable</h2>
+                    <p className="text-sm text-[#A5A3B3] mt-2 leading-relaxed">
+                      Registration is paused while a new sign-in method is set up. Please check back later.
+                    </p>
+                  </div>
+                </div>
+              </section>
             ) : !ageVerified ? (
               <AgeConsentGate
                 initialDob={verifiedDob}
@@ -420,74 +412,6 @@ function AppShell() {
                   setAgeVerified(true);
                 }}
               />
-            ) : !user || !idToken ? (
-              <section className="bg-[#14141C] border border-white/10 rounded-2xl p-8 max-w-xl mx-auto space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#E2C799]/15 border border-[#E2C799]/30 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-[#E2C799]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-[#E2C799] mb-1">
-                      Step 1 Complete · 18+ Verified
-                    </p>
-                    <h2 className="text-2xl font-display font-semibold text-white">
-                        Sign in with Google
-                    </h2>
-                    <p className="text-sm text-[#A5A3B3] mt-2 leading-relaxed">
-                      Google confirms access to your email account. It does not verify gender; you
-                      will select Boy or Girl on the next screen.
-                    </p>
-                  </div>
-                </div>
-
-                {authError && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#FF2E63]/10 border border-[#FF2E63]/40 text-sm text-[#FF9EB5]"
-                  >
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#FF2E63]" />
-                    <span>{authError}</span>
-                  </div>
-                )}
-
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <button
-                    type="button"
-                    disabled={authBusy}
-                    onClick={handleGoogleSignIn}
-                    className="gsi-material-button w-full sm:w-auto"
-                  >
-                    <div className="gsi-material-button-content-wrapper">
-                      <div className="gsi-material-button-icon">
-                        <svg viewBox="0 0 48 48" style={{ display: 'block' }}>
-                          <path
-                            fill="#EA4335"
-                            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-                          />
-                          <path
-                            fill="#4285F4"
-                            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-                          />
-                          <path
-                            fill="#FBBC05"
-                            d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-                          />
-                          <path
-                            fill="#34A853"
-                            d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-                          />
-                        </svg>
-                      </div>
-                      <span>{authBusy ? 'Signing in...' : 'Sign in with Google'}</span>
-                    </div>
-                  </button>
-
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#8C899C]">
-                    <Lock className="w-3.5 h-3.5" />
-                    One account per IP enforced
-                  </span>
-                </div>
-              </section>
             ) : passLoading ? (
               <div className="p-10 rounded-2xl bg-[#14141C] border border-white/10 text-center text-sm text-[#A5A3B3]">
                 Checking existing registration...
@@ -524,7 +448,7 @@ function AppShell() {
                   Sign in to view your pass
                 </h2>
                 <p className="text-sm text-[#A5A3B3]">
-                  Complete the 18+ gate and sign in with Google to access your match pass.
+                  Sign-in is currently unavailable. Please check back later to access your match pass.
                 </p>
                 <button
                   type="button"
@@ -536,7 +460,7 @@ function AppShell() {
               </div>
             ) : passLoading ? (
               <div className="p-10 rounded-2xl bg-[#14141C] border border-white/10 text-center text-sm text-[#A5A3B3]">
-                Loading your Midnight Rose pass...
+                Loading your Freshers Night pass...
               </div>
             ) : !profile ? (
               <div className="p-8 rounded-2xl bg-[#14141C] border border-white/10 text-center space-y-4 max-w-lg mx-auto">
@@ -600,8 +524,8 @@ function AppShell() {
 
       <footer className="border-t border-white/10 py-8 mt-12">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C899C]">
-          <span>Midnight Rose · 18+ College Couple Matching Event</span>
-          <span>Google Verified · One Registration Per IP · Zero Hidden Costs</span>
+          <span>Freshers Night · 18+ College Couple Matching Event</span>
+          <span>Private Match Pass · One Registration Per IP · No Email Provider</span>
         </div>
       </footer>
     </div>

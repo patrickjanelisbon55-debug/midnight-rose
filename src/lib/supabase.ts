@@ -37,14 +37,6 @@ export function toAppUser(user: User, accessToken?: string): AppUser {
   };
 }
 
-export async function signInWithGoogleAndCheckGender(): Promise<never | void> {
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: window.location.origin + window.location.pathname },
-  });
-  if (error) throw error;
-}
-
 export async function signOutUser(): Promise<void> {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
@@ -56,6 +48,6 @@ export function selfDeclaredGenderResult(displayName: string | null): GoogleGend
     rawGoogleGender: null,
     displayName,
     verifiedByGoogle: false,
-    note: 'Google verifies your email account, not your gender. Select Boy or Girl to continue.',
+    note: 'Gender is self-declared. Select Boy or Girl to continue.',
   };
 }

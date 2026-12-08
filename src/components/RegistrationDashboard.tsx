@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, Check, Lock, Sparkles } from 'lucide-react';
+import { AlertCircle, Check, Sparkles } from 'lucide-react';
 import {
   EVENT_INTERESTS,
   isValidInstagramHandle,
@@ -62,10 +62,6 @@ export function RegistrationDashboard({
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const googleLockedGender = Boolean(
-    !isEditing && genderResult?.verifiedByGoogle && genderResult.detectedGender
-  );
 
   const toggleInterest = (tag: string) => {
     setInterests((prev) => {
@@ -157,7 +153,7 @@ export function RegistrationDashboard({
             {isEditing ? 'Update Waiting Pass' : 'Step 2 · Event Registration & Vibe Quiz'}
           </p>
           <h2 className="text-2xl sm:text-3xl font-display font-semibold text-white">
-            {isEditing ? 'Refine your matching preferences' : 'Complete your Midnight Rose profile'}
+            {isEditing ? 'Refine your matching preferences' : 'Complete your Freshers Night profile'}
           </h2>
           <p className="text-xs text-[#9C99AD] mt-1.5 font-mono">
             Signed in as {email} · 18+ Eligibility Declared
@@ -222,17 +218,12 @@ export function RegistrationDashboard({
               <span className="text-sm font-medium text-[#E5E3EC]">
                 Gender (Boys &amp; Girls Only)
               </span>
-              {googleLockedGender && (
-                <span className="inline-flex items-center gap-1 text-xs text-[#E2C799]">
-                  <Lock className="w-3 h-3" /> Verified via Google
-                </span>
-              )}
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               {(['boy', 'girl'] as const).map((g) => {
                 const active = gender === g;
-                const disabled = isEditing || (googleLockedGender && !active);
+                const disabled = isEditing;
                 return (
                   <button
                     key={g}

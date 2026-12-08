@@ -1,6 +1,6 @@
-# Midnight Rose security model
+# Freshers Night security model
 
-- Supabase Auth with Google OAuth authenticates the account and email; gender is self-declared.
+- Supabase Auth authenticates accounts; the Google sign-in flow has been removed. Gender is self-declared. New sign-ins are paused until a replacement provider is configured.
 - New registrations go through `supabase/functions/register-participant`. The function verifies the bearer session, confirmed email, self-reported DOB age, consent and request network address, then sends validated data to the service-role-only `register_participant` RPC. This is not independent identity/document verification.
 - PostgreSQL owns registration uniqueness, the IP claim, and a persistent sliding-window attempt count. Client roles cannot insert/delete claims or call the registration RPC.
 - RLS restricts participant records to their owner, the matched partner, or the configured organizer. DOB/email and IP claim data are stored separately and are organizer/owner restricted.

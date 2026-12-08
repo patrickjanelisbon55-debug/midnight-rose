@@ -2,6 +2,13 @@
 
 Static React/Vite event app with Supabase Google Auth and Postgres. The project targets GitHub Pages plus Supabase Free for a short event of up to 1,000 couples (2,000 participants). It has an in-app match inbox. External match email delivery is not enabled by this free-tier setup.
 
+## Live deployment
+
+- Website: https://atrisana.github.io/midnight-rose/
+- Source repository: https://github.com/Atrisana/midnight-rose
+- Supabase backend: the connected `SECRETP` project; schema and registration Edge Function are deployed.
+- The GitHub Pages workflow builds successfully. Google OAuth provider credentials and the Supabase redirect allowlist still need to be configured before sign-in and registration work.
+
 ## Free-tier fit and limits
 
 The current Supabase Free plan lists 500 MB database storage, 5 GB egress, 50,000 monthly active users, and 500,000 Edge Function invocations. That is ample for the expected event size under ordinary traffic, but quotas and plan terms can change. Free projects can pause after inactivity. GitHub Pages is available for public repositories on GitHub Free. Exceeding limits can interrupt service; do not attach a paid billing plan if you want a hard no-charge ceiling.
@@ -42,6 +49,13 @@ For local development, copy `.env.example` to `.env.local`, fill in the same pub
 - One-IP-per-registration can block students sharing campus Wi-Fi. An organizer can release a claim for a documented NAT exception.
 - The organizer email is public configuration, not a secret. Protect the associated Google account with MFA.
 
-## Not yet configured
+## Remaining launch setup
 
-The Supabase database and registration function are deployed to the connected project. Before sign-in and public access work, configure Google OAuth and the Supabase URL allowlist, then publish the repository through GitHub Pages and add the Actions variables above. Automated email delivery is not configured.
+The site, Supabase schema, registration function, GitHub Pages publishing workflow, and Actions variables are in place. To enable sign-in:
+
+1. In Supabase **Authentication → Providers → Google**, enter the Google OAuth client ID and secret.
+2. In Google Cloud, add `https://gdsjysvjcudwojuwhlsb.supabase.co/auth/v1/callback` as an authorized redirect URI.
+3. In Supabase **Authentication → URL Configuration**, set the Site URL to `https://atrisana.github.io/midnight-rose/` and add that same URL to allowed redirect URLs.
+4. Confirm the organizer's verified Google email matches the organizer address in `is_event_admin()` and the `VITE_ADMIN_EMAIL` repository variable.
+
+Automated email delivery is not configured; participants receive in-app notices.

@@ -95,6 +95,17 @@ function AppShell() {
 
   useEffect(() => {
     void loadStats();
+    const refreshVisibleStats = () => {
+      if (document.visibilityState === 'visible') void loadStats();
+    };
+    const statsInterval = window.setInterval(refreshVisibleStats, 30_000);
+    document.addEventListener('visibilitychange', refreshVisibleStats);
+    window.addEventListener('focus', refreshVisibleStats);
+    return () => {
+      window.clearInterval(statsInterval);
+      document.removeEventListener('visibilitychange', refreshVisibleStats);
+      window.removeEventListener('focus', refreshVisibleStats);
+    };
   }, [loadStats]);
 
   useEffect(() => {
@@ -457,7 +468,7 @@ function AppShell() {
       <footer className="border-t border-white/10 py-8 mt-12">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C899C]">
           <span>Freshers Night · 18+ College Couple Matching Event</span>
-          <span>Private Match Pass · One Registration Per IP · No Email Provider</span>
+          <span>Private Match Pass · 2,000 Participant Limit · No Email Provider</span>
         </div>
       </footer>
     </div>

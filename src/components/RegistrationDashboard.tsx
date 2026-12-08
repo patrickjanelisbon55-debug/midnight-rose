@@ -121,7 +121,7 @@ export function RegistrationDashboard({
       }
 
       // The guest session is authenticated in the background. The Edge Function validates it,
-      // the date of birth, contact email, rate limit, and network claim before database writes.
+      // the date of birth, contact email, per-network attempt limit, and capacity before database writes.
       const outcome = await registerParticipantAndTryMatch({
         uid,
         idToken,
@@ -396,7 +396,7 @@ export function RegistrationDashboard({
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/10">
           <span className="text-xs text-[#8C899C]">
-            Strict 1 registration per IP · Auto-matches immediately when a fit is ready
+            One registration per guest pass · Auto-matches immediately when a fit is ready
           </span>
           <button
             type="submit"

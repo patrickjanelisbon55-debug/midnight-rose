@@ -145,7 +145,7 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
               <Square className="w-5 h-5 text-[#6F6C80] shrink-0 mt-0.5" />
             )}
             <span className="text-sm text-[#D8D5E2] leading-relaxed">
-              I agree to the one-account-per-IP rule and the campus anti-harassment code of conduct.
+              I agree to one registration per guest account and the campus anti-harassment code of conduct.
             </span>
           </button>
         </div>

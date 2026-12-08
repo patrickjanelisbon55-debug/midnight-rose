@@ -47,13 +47,13 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
         </div>
         <div>
           <p className="text-xs font-medium text-[#E2C799] tracking-wide mb-1">
-            Mandatory Gate · 18+ Verification
+            Mandatory Gate · 18+ Eligibility
           </p>
           <h2 className="text-2xl sm:text-3xl font-display font-semibold text-white">
             Confirm your age &amp; event consent
           </h2>
           <p className="text-sm text-[#A5A3B3] mt-2 leading-relaxed">
-            Freshers Night is strictly an 18+ campus event. Verify your date of birth and accept the
+            Freshers Night is strictly an 18+ campus event. Enter your date of birth and accept the
             privacy &amp; conduct terms before continuing to event registration.
           </p>
         </div>
@@ -88,7 +88,7 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
                 computedAge >= 18 ? 'text-[#E2C799]' : 'text-[#FF4D6D]'
               }`}
             >
-              Verified age today: {computedAge} years old{' '}
+              Based on your date of birth: {computedAge} years old{' '}
               {computedAge >= 18 ? '(Eligible 18+)' : '(Under 18 — ineligible)'}
             </p>
           )}
@@ -128,8 +128,8 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
               <Square className="w-5 h-5 text-[#6F6C80] shrink-0 mt-0.5" />
             )}
             <span className="text-sm text-[#D8D5E2] leading-relaxed">
-              I consent to sharing my Name, College, and Instagram ID exclusively with my automated
-              match partner and receiving a match notification email.
+              I consent to sharing my Name, College, and Instagram ID with my match partner. Match
+              updates are shown in the app; email delivery is not enabled.
             </span>
           </button>
 
@@ -168,7 +168,7 @@ export function AgeConsentGate({ initialDob, onVerified }: AgeConsentGateProps) 
             type="submit"
             className="px-6 py-3 rounded-lg bg-[#FF2E63] hover:bg-[#FB5680] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
           >
-            Continue to Verification
+            Continue to Details
           </button>
         </div>
       </form>

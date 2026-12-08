@@ -41,6 +41,8 @@ function AppShell() {
   const [ageVerified, setAgeVerified] = useState(false);
 
   const [genderResult, setGenderResult] = useState<GoogleGenderResult | null>(null);
+  const [guestStarting, setGuestStarting] = useState(false);
+  const [entryError, setEntryError] = useState<string | null>(null);
 
   const [stats, setStats] = useState<EventStats>({
     boysCount: 0,
@@ -121,6 +123,25 @@ function AppShell() {
     setTimeout(() => setToast(null), 4500);
   };
 
+  const handleStartRegistration = async () => {
+    setEntryError(null);
+    setSection('checkin');
+    if (user) return;
+
+    setGuestStarting(true);
+    setAuthReady(false);
+    try {
+      const { error } = await supabase.auth.signInAnonymously();
+      if (error) throw error;
+    } catch {
+      setEntryError('Could not start registration. Please try again shortly.');
+      setSection('home');
+      setAuthReady(true);
+    } finally {
+      setGuestStarting(false);
+    }
+  };
+
   const handleRegistrationComplete = async (outcome: {
     matchedImmediately: boolean;
     score?: number;
@@ -147,9 +168,14 @@ function AppShell() {
             Freshers Night
           </span>
 
-          <div className="px-3 py-2 rounded-lg border border-[#E2C799]/30 bg-[#E2C799]/10 text-xs font-semibold text-[#E2C799] whitespace-nowrap">
-            Sign-in Unavailable
-          </div>
+          <button
+            type="button"
+            onClick={handleStartRegistration}
+            disabled={guestStarting}
+            className="px-4 py-2 rounded-lg bg-[#FF2E63] hover:bg-[#FB5680] disabled:opacity-60 text-xs font-semibold text-white transition-colors whitespace-nowrap"
+          >
+            {guestStarting ? 'Starting…' : 'Enter'}
+          </button>
         </div>
       </header>
 
@@ -181,7 +207,7 @@ function AppShell() {
                           />
                         )}
                         <span className="text-xs font-medium text-[#E2C799] tracking-wide">
-                          Campus Gala · 18+ Verified Event
+                          Campus Gala · 18+ Eligibility
                         </span>
                       </div>
 
@@ -190,15 +216,24 @@ function AppShell() {
                       </h1>
 
                       <p className="text-base text-[#B8B5C4] mt-5 leading-relaxed max-w-xl">
-                        Meet your campus match at Freshers Night. Registration is temporarily paused
-                        while sign-in is being replaced.
+                        Meet your campus match at Freshers Night. Enter as a guest, confirm your age,
+                        and fill in your matching details. Keep this browser to return to your pass.
                       </p>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#E2C799]/30 bg-[#E2C799]/10 text-sm font-semibold text-[#E2C799]">
-                      <Sparkles className="w-4 h-4" />
-                      Registration Paused · Sign-in Unavailable
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={handleStartRegistration}
+                        disabled={guestStarting}
+                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FF2E63] hover:bg-[#FB5680] disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+                      >
+                        <Sparkles className="w-4 h-4" />
+                        {guestStarting ? 'Starting…' : 'Enter and Fill Details'}
+                      </button>
+                      <span className="text-xs text-[#9C99AD]">Guest pass stays in this browser.</span>
                     </div>
+                    {entryError && <p role="alert" className="text-sm text-[#FF9EB5]">{entryError}</p>}
                   </div>
 
                   <div className="lg:col-span-5 relative min-h-[280px] lg:min-h-[440px]">
@@ -246,7 +281,7 @@ function AppShell() {
             <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-12 border-t border-white/10">
               <div className="max-w-xl mb-10">
                 <p className="text-xs font-medium text-[#E2C799] mb-2">
-                  Fair, Verified &amp; Private
+                  Age-Gated, Account-Scoped &amp; Private
                 </p>
                 <h2 className="text-3xl font-display font-semibold text-white text-balance">
                   Built to protect campus attendees from spam and fake accounts.
@@ -257,11 +292,11 @@ function AppShell() {
                 <div className="space-y-2.5">
                   <div className="text-xs font-mono text-[#FF2E63]">01.</div>
                   <h3 className="text-lg font-display font-semibold text-white">
-                    18+ Age &amp; Consent Gate
+                    18+ Eligibility &amp; Consent Gate
                   </h3>
                   <p className="text-sm text-[#A5A3B3] leading-relaxed">
-                    Every participant must verify their date of birth is 18 or older and explicitly
-                    consent before accessing registration, enforced on both browser and server.
+                    Every participant must declare a date of birth showing they are 18 or older and
+                    explicitly consent. The browser and server both check the submitted date.
                   </p>
                 </div>
 
@@ -271,8 +306,8 @@ function AppShell() {
                     Account &amp; IP Guard
                   </h3>
                   <p className="text-sm text-[#A5A3B3] leading-relaxed">
-                    Sign-in is temporarily unavailable while a replacement method is prepared. Gender
-                    is self-declared and a server-side rate limiter helps prevent duplicate registrations.
+                    Entering creates a temporary guest pass without a login screen. Gender and contact
+                    email are self-declared; server-side checks limit duplicate registrations.
                   </p>
                 </div>
 
@@ -298,19 +333,9 @@ function AppShell() {
                 Initializing secure session...
               </div>
             ) : !user || !idToken ? (
-              <section className="bg-[#14141C] border border-white/10 rounded-2xl p-8 max-w-xl mx-auto space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#E2C799]/15 border border-[#E2C799]/30 flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5 text-[#E2C799]" />
-                  </div>
-                  <div>
-                    <h2 className="text-2xl font-display font-semibold text-white">Sign-in is unavailable</h2>
-                    <p className="text-sm text-[#A5A3B3] mt-2 leading-relaxed">
-                      Registration is paused while a new sign-in method is set up. Please check back later.
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <div className="p-10 rounded-2xl bg-[#14141C] border border-white/10 text-center text-sm text-[#A5A3B3]">
+                Starting your guest pass…
+              </div>
             ) : !ageVerified ? (
               <AgeConsentGate
                 initialDob={verifiedDob}
@@ -355,7 +380,7 @@ function AppShell() {
                   Sign in to view your pass
                 </h2>
                 <p className="text-sm text-[#A5A3B3]">
-                  Sign-in is currently unavailable. Please check back later to access your match pass.
+                  Start as a guest to create a Freshers Night pass in this browser.
                 </p>
                 <button
                   type="button"

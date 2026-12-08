@@ -35,6 +35,7 @@ export function RegistrationDashboard({
   onComplete,
 }: RegistrationDashboardProps) {
   const isEditing = Boolean(existingProfile);
+  const [contactEmail, setContactEmail] = useState(email);
 
   const [fullName, setFullName] = useState(
     existingProfile?.fullName || genderResult?.displayName || ''
@@ -85,6 +86,10 @@ export function RegistrationDashboard({
       setError('Please enter your college or campus name.');
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     if (gender !== 'boy' && gender !== 'girl') {
       setError('Only Boy and Girl participants can register for this event.');
       return;
@@ -115,12 +120,12 @@ export function RegistrationDashboard({
         return;
       }
 
-      // Supabase Edge Function validates the signed-in user, date of birth, rate limit,
-      // and network claim before its service-role database transaction.
+      // The guest session is authenticated in the background. The Edge Function validates it,
+      // the date of birth, contact email, rate limit, and network claim before database writes.
       const outcome = await registerParticipantAndTryMatch({
         uid,
         idToken,
-        email,
+        email: contactEmail.trim(),
         dob,
         ipHash: '',
         fullName,
@@ -156,7 +161,7 @@ export function RegistrationDashboard({
             {isEditing ? 'Refine your matching preferences' : 'Complete your Freshers Night profile'}
           </h2>
           <p className="text-xs text-[#9C99AD] mt-1.5 font-mono">
-            Signed in as {email} · 18+ Eligibility Declared
+            Guest pass · {contactEmail || 'Add a contact email'} · 18+ Eligibility Declared
           </p>
         </div>
       </div>
@@ -164,6 +169,24 @@ export function RegistrationDashboard({
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Identity & Contact Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label htmlFor="contact-email" className="block text-sm font-medium text-[#E5E3EC] mb-2">
+              Contact Email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              required
+              maxLength={160}
+              autoComplete="email"
+              value={contactEmail}
+              onChange={(e) => setContactEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full bg-[#0B0B10] border border-white/15 focus:border-[#FF2E63] rounded-lg px-4 py-3 text-sm text-white outline-none transition-colors"
+            />
+            <p className="mt-1.5 text-xs text-[#9C99AD]">Email is collected for your event record; it is not used to sign in.</p>
+          </div>
+
           <div>
             <label htmlFor="full-name" className="block text-sm font-medium text-[#E5E3EC] mb-2">
               Full Name

@@ -251,7 +251,7 @@ export function OrganizerConsole({
                   <th className="py-3 pr-4 font-medium">Gender</th>
                   <th className="py-3 pr-4 font-medium">College</th>
                   <th className="py-3 pr-4 font-medium">Instagram</th>
-                  <th className="py-3 pr-4 font-medium">Verified Email</th>
+                  <th className="py-3 pr-4 font-medium">Contact Email</th>
                   <th className="py-3 pr-4 font-medium">Status</th>
                   <th className="py-3 font-medium text-right">IP Guard</th>
                 </tr>

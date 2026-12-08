@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return Response.json({ error: 'Method not allowed' }, { status: 405, headers: cors });
   const authorization = req.headers.get('Authorization');
-  if (!authorization?.startsWith('Bearer ')) return Response.json({ error: 'Sign in first' }, { status: 401, headers: cors });
+  if (!authorization?.startsWith('Bearer ')) return Response.json({ error: 'Start registration first' }, { status: 401, headers: cors });
 
   const url = Deno.env.get('SUPABASE_URL')!;
   const anon = projectKey('SUPABASE_ANON_KEY', 'SUPABASE_PUBLISHABLE_KEYS');
@@ -30,12 +30,19 @@ Deno.serve(async (req) => {
   const accessToken = authorization.slice('Bearer '.length);
   const userClient = createClient(url, anon, { global: { headers: { Authorization: authorization } } });
   const { data: { user }, error: userError } = await userClient.auth.getUser(accessToken);
-  if (userError || !user?.email || !user.email_confirmed_at) return Response.json({ error: 'Verified email is required' }, { status: 403, headers: cors });
+  if (userError || !user) return Response.json({ error: 'Guest session is invalid. Please restart registration.' }, { status: 403, headers: cors });
 
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return Response.json({ error: 'Invalid JSON' }, { status: 400, headers: cors }); }
-  const requiredStrings = ['dob','fullName','college','gender','instagramId','collegePreference'];
+  const requiredStrings = ['dob','email','fullName','college','gender','instagramId','collegePreference'];
   if (requiredStrings.some((key) => typeof body[key] !== 'string')) return Response.json({ error: 'Missing required registration fields' }, { status: 400, headers: cors });
+  const isAnonymous = user.is_anonymous === true;
+  if (!isAnonymous && (!user.email || !user.email_confirmed_at)) return Response.json({ error: 'Verified email is required for this account' }, { status: 403, headers: cors });
+  const submittedEmail = (body.email as string).trim().toLowerCase();
+  if (submittedEmail.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submittedEmail)) {
+    return Response.json({ error: 'Enter a valid contact email address' }, { status: 400, headers: cors });
+  }
+  const registrationEmail = isAnonymous ? submittedEmail : user.email!;
   if (typeof body.consentAccepted !== 'boolean' || !Array.isArray(body.interests) || typeof body.vibeAnswers !== 'object' || !body.vibeAnswers) {
     return Response.json({ error: 'Invalid registration details' }, { status: 400, headers: cors });
   }
@@ -65,7 +72,7 @@ Deno.serve(async (req) => {
   if (rateError) return Response.json({ error: 'Registration security check failed' }, { status: 503, headers: cors });
   if (!allowed) return Response.json({ error: 'Too many registration attempts from this network. Please try again later.' }, { status: 429, headers: cors });
   const { error } = await admin.rpc('register_participant', {
-    p_uid: user.id, p_email: user.email, p_dob: body.dob, p_consent: body.consentAccepted,
+    p_uid: user.id, p_email: registrationEmail, p_dob: body.dob, p_consent: body.consentAccepted,
     p_ip_hash: ipHash, p_full_name: body.fullName, p_college: body.college, p_gender: body.gender,
     p_instagram_id: body.instagramId, p_college_preference: body.collegePreference,
     p_interests: body.interests, p_vibe_answers: body.vibeAnswers,

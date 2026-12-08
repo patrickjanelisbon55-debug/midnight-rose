@@ -244,7 +244,7 @@ export function MatchPassView({
               <dd className="text-white font-medium text-right">{profile.fullName}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2 border-b border-white/10">
-              <dt className="text-[#9C99AD]">Verified Email</dt>
+              <dt className="text-[#9C99AD]">Contact Email</dt>
               <dd className="text-white font-mono text-xs text-right">{email}</dd>
             </div>
             <div className="flex justify-between gap-4 py-2 border-b border-white/10">

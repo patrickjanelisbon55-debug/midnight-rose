@@ -1,9 +1,9 @@
 # Freshers Night security model
 
-- Supabase Auth authenticates accounts; the Google sign-in flow has been removed. Gender is self-declared. New sign-ins are paused until a replacement provider is configured.
-- New registrations go through `supabase/functions/register-participant`. The function verifies the bearer session, confirmed email, self-reported DOB age, consent and request network address, then sends validated data to the service-role-only `register_participant` RPC. This is not independent identity/document verification.
+- Supabase creates a temporary anonymous guest session when a participant taps Enter. No sign-in screen is shown. Registration still goes through the authenticated Edge Function; contact email is collected in the form but is not verified. Guest passes are only recoverable in the same browser while its session data remains.
+- New registrations go through `supabase/functions/register-participant`. The function verifies the bearer session, contact email format, self-reported DOB age, consent and request network address, then sends validated data to the service-role-only `register_participant` RPC. Guest contact emails are not verified. This is not independent identity/document verification.
 - PostgreSQL owns registration uniqueness, the IP claim, and a persistent sliding-window attempt count. Client roles cannot insert/delete claims or call the registration RPC.
-- RLS restricts participant records to their owner, the matched partner, or the configured organizer. DOB/email and IP claim data are stored separately and are organizer/owner restricted.
+- RLS restricts participant records to their owner, the matched partner, or the configured organizer. Anonymous guests use the authenticated database role with their own user ID. DOB/email and IP claim data are stored separately and are organizer/owner restricted.
 - Clients cannot write matches. `run_organizer_matching` is the only matching mutation and checks the verified organizer email in the JWT.
 - Never expose the service-role key. The public anon key is expected in the static frontend and must remain constrained by RLS and function authorization.
 - The one-IP rule can block legitimate attendees sharing campus Wi-Fi. Organizers may release a claim for a verified exception.

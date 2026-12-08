@@ -85,7 +85,7 @@ export async function registerParticipantAndTryMatch(params: {
   vibeAnswers: VibeAnswers;
 }) {
   const { data, error } = await supabase.functions.invoke('register-participant', {
-    body: { dob: params.dob, consentAccepted: true, fullName: params.fullName.trim(),
+    body: { dob: params.dob, consentAccepted: true, email: params.email.trim(), fullName: params.fullName.trim(),
       college: params.college.trim(), gender: params.gender, instagramId: params.instagramId,
       collegePreference: params.collegePreference, interests: params.interests.slice(0, 8),
       vibeAnswers: params.vibeAnswers },

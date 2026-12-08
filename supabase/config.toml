@@ -1,0 +1,2 @@
+[functions.register-participant]
+verify_jwt = false
